@@ -138,10 +138,10 @@ SMS to 0207654321 scheduled at 2026-09-01 08:00
 
 ## README Questions
 
-### Question 1 - In Your README
+### Question 1 
 `MoMoWallet` has no `setBalance()` and no `getPin()` because the balance and PIN are sensitive fields that must be protected. Every balance change has to go through `deposit()`, `withdraw()`, or `transfer()`, and PIN updates must go through `changePin()`, so the wallet can enforce validation rules and the daily limit. Providing `getPin()` would expose the user's secret PIN to outside code and allow unauthorized withdrawals. If `balance` were `public`, external code could directly set it to any positive or negative number without checking the PIN, checking sufficient funds, enforcing `DAILY_LIMIT`, or updating `transactionCount`.
 
-### Question 2 - In Your README
+### Question 2 
 **Class Hierarchy:**
 ```text
 Vehicle
@@ -161,12 +161,12 @@ Taxi.java:25: error: getRegistrationNumber() in Taxi cannot override getRegistra
 ```
 **Explanation:** `getRegistrationNumber()` is declared `final` in the `Vehicle` superclass. In Java, a `final` method cannot be overridden by any subclass, ensuring that registration numbers always behave the same way across all vehicle types.
 
-### Question 3 - In Your README
+### Question 3 
 - **Compile-time polymorphism:** Shown in `Payroll` with the overloaded methods `calculateBonus(Employee e)` and `calculateBonus(Employee e, double percent)`. Both have the same name, and the compiler chooses which one to call at compile time based on the number of arguments passed.
 - **Run-time polymorphism:** Shown when `HourlyEmployee`, `CommissionEmployee`, and `Intern` override `calculatePay()` and `getRole()`, and those methods are called on `Employee` references inside the `Employee[]` array.
 - **Why each employee prints the correct role:** Even though the array type is `Employee[]`, each element in memory is still an actual instance of `Employee`, `HourlyEmployee`, `CommissionEmployee`, or `Intern`. Because `Employee.toString()` calls `getRole()` and `calculatePay()` instead of reading fields directly, Java uses dynamic method dispatch at run time to call the overridden `getRole()` method of the actual object.
 
-### Question 4 - In Your README
+### Question 4 
 **Compiler error when trying `new Notification(...)` in `main`:**
 ```text
 NotificationTest.java:7: error: Notification is abstract; cannot be instantiated
